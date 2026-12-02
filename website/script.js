@@ -1,21 +1,13 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".nav-links");
-
-if (menuButton && navigation) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-  });
-
-  navigation.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Open navigation");
-    });
-  });
-}
-
-const year = document.querySelector("#year");
-if (year) year.textContent = new Date().getFullYear();
+const menuButton=document.querySelector(".menu-toggle");
+const navigation=document.querySelector(".floating-nav");
+if(menuButton&&navigation){menuButton.addEventListener("click",()=>{const open=navigation.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation")});navigation.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navigation.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}))}
+const moreButton=document.querySelector(".more-button"),moreMenu=document.querySelector(".more-menu");
+if(moreButton&&moreMenu){moreButton.addEventListener("click",()=>{const open=moreMenu.classList.toggle("open");moreButton.setAttribute("aria-expanded",String(open))});moreMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{moreMenu.classList.remove("open");moreButton.setAttribute("aria-expanded","false")}));document.addEventListener("click",e=>{if(!e.target.closest(".more-wrap")){moreMenu.classList.remove("open");moreButton.setAttribute("aria-expanded","false")}})}
+const root=document.documentElement,themeButton=document.querySelector(".theme-toggle");
+if(themeButton){const saved=localStorage.getItem("voltnest-theme");if(saved==="light"||saved==="dark")root.dataset.theme=saved;themeButton.textContent=root.dataset.theme==="light"?"☾":"☼";themeButton.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem("voltnest-theme",root.dataset.theme);themeButton.textContent=root.dataset.theme==="light"?"☾":"☼"})}
+document.querySelectorAll("[data-toggle]").forEach(button=>button.addEventListener("click",()=>{const on=button.classList.toggle("is-on");button.setAttribute("aria-pressed",String(on));const key=button.dataset.toggle;const state=document.querySelector(key==="light"?".light-state":".fan-state");if(state)state.textContent=key==="light"?(on?"On · simulated":"Off · simulated"):(on?"Speed 2 · simulated":"Off · simulated")}));
+const room=document.querySelector(".room-scene"),sceneButtons=document.querySelectorAll("[data-scene-choice]");
+sceneButtons.forEach(button=>button.addEventListener("click",()=>{sceneButtons.forEach(b=>b.classList.toggle("selected",b===button));if(room)room.dataset.scene=button.dataset.sceneChoice}));
+const brightness=document.querySelector("#brightness"),brightnessValue=document.querySelector("#brightness-value");
+if(brightness&&brightnessValue)brightness.addEventListener("input",()=>{brightnessValue.value=brightness.value+"%";brightnessValue.textContent=brightness.value+"%";if(room)room.style.opacity=String(.55+Number(brightness.value)/220)});
+const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
