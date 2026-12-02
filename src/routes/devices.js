@@ -26,7 +26,16 @@ router.post("/", (req, res) => {
     });
   }
 
-  if (typeof type !== "string" || !allowedTypes.has(type)) {
+  const normalizedName = name.trim();
+  if (normalizedName.length > 80) {
+    return res.status(400).json({
+      success: false,
+      error: { code: "VALIDATION_ERROR", message: "Device name must be at most 80 characters." }
+    });
+  }
+
+  const normalizedType = typeof type === "string" ? type.trim().toLowerCase() : "";
+  if (!allowedTypes.has(normalizedType)) {
     return res.status(400).json({
       success: false,
       error: {
@@ -36,7 +45,15 @@ router.post("/", (req, res) => {
     });
   }
 
-  if (room !== undefined && (typeof room !== "string" || room.length > 80)) {
+  const normalizedRoom = typeof room === "string" ? room.trim() : "";
+  if (room !== undefined && typeof room !== "string") {
+    return res.status(400).json({
+      success: false,
+      error: { code: "VALIDATION_ERROR", message: "Room must be a string of at most 80 characters." }
+    });
+  }
+
+  if (normalizedRoom.length > 80) {
     return res.status(400).json({
       success: false,
       error: { code: "VALIDATION_ERROR", message: "Room must be a string of at most 80 characters." }
@@ -45,9 +62,9 @@ router.post("/", (req, res) => {
 
   const device = {
     id: randomUUID(),
-    name: name.trim(),
-    type,
-    room: typeof room === "string" ? room.trim() : "",
+    name: normalizedName,
+    type: normalizedType,
+    room: normalizedRoom,
     status: "offline",
     createdAt: new Date().toISOString()
   };
