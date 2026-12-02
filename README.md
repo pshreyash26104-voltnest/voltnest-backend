@@ -10,6 +10,8 @@ Initial Node.js/Express API foundation. No physical devices are connected yet; d
 
 - Express API server
 - Health endpoint: `GET /api/v1/health`
+- Device API: `GET /api/v1/devices`, `POST /api/v1/devices`, `GET /api/v1/devices/:id`
+- Device records are currently stored in memory for development and reset when the server restarts; PostgreSQL persistence is a future step.
 - Helmet security headers
 - Configurable CORS allowlist
 - API rate limiting
@@ -45,7 +47,7 @@ Run `npm test`.
 
 1. Accounts and authentication
 2. Homes and rooms
-3. Device registration and status
+3. Persistent device registration and status (PostgreSQL)
 4. Command processing and simulated devices
 5. Voice-command interface
 6. ESP32 / ESP8266 integration
