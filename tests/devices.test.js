@@ -46,6 +46,34 @@ test("GET /api/v1/devices lists registered devices", async () => {
   });
 });
 
+test("POST /api/v1/devices rejects a missing device name", async () => {
+  await withServer(async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/v1/devices`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "light" })
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 400);
+    assert.equal(body.error.code, "VALIDATION_ERROR");
+  });
+});
+
+test("POST /api/v1/devices rejects a device name longer than 80 characters", async () => {
+  await withServer(async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/v1/devices`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "x".repeat(81), type: "light" })
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 400);
+    assert.equal(body.error.code, "VALIDATION_ERROR");
+  });
+});
+
 test("POST /api/v1/devices rejects an invalid device type", async () => {
   await withServer(async (baseUrl) => {
     const response = await fetch(`${baseUrl}/api/v1/devices`, {
@@ -57,6 +85,20 @@ test("POST /api/v1/devices rejects an invalid device type", async () => {
 
     assert.equal(response.status, 400);
     assert.equal(body.success, false);
+    assert.equal(body.error.code, "VALIDATION_ERROR");
+  });
+});
+
+test("POST /api/v1/devices rejects a room longer than 80 characters", async () => {
+  await withServer(async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/v1/devices`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Desk Lamp", type: "light", room: "r".repeat(81) })
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 400);
     assert.equal(body.error.code, "VALIDATION_ERROR");
   });
 });
