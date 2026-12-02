@@ -6,6 +6,8 @@ const healthRouter = require("./routes/health");
 const devicesRouter = require("./routes/devices");
 
 const app = express();
+// Render places the service behind one trusted proxy hop.
+app.set("trust proxy", 1);
 app.disable("x-powered-by");
 app.use(helmet());
 
