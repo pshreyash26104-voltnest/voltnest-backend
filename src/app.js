@@ -4,6 +4,7 @@ const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 const healthRouter = require("./routes/health");
 const devicesRouter = require("./routes/devices");
+const authRouter = require("./routes/auth");
 
 const app = express();
 // Render places the service behind one trusted proxy hop.
@@ -39,6 +40,7 @@ app.get("/", (_req, res) => {
 
 app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/devices", devicesRouter);
+app.use("/api/v1/auth", authRouter);
 
 app.use((_req, res) => {
   res.status(404).json({
